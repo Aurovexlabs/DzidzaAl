@@ -71,7 +71,17 @@ npm run install:all
 cp .env.example backend/.env
 ```
 
-Edit `backend/.env` with local service URLs and authentication secrets, and add an AI provider key. Then run the frontend and API together from the repository root:
+Edit `backend/.env` for local development. In particular, use host-accessible service URLs and a development frontend URL:
+
+```dotenv
+NODE_ENV=development
+CLIENT_URL=http://localhost:5173
+MONGODB_URI=mongodb://localhost:27017/dzidzaai
+REDIS_URL=redis://localhost:6379
+QDRANT_URL=http://localhost:6333
+```
+
+Set secure local token secrets and add an AI provider key. Then run the frontend and API together from the repository root:
 
 ```bash
 npm run dev
